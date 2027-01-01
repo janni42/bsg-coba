@@ -124,7 +124,7 @@ def main():
             if not item["title"] or str(year) not in item["title"] or len(item["text"].strip()) < 500 or not item["author"] or not item["date"]:
                 raise RuntimeError(f"Article extraction failed or incomplete: {year}")
             item["year"] = year
-            item["cover_path"] = download(page.request, item["cover"], year)
+            item["cover_path"] = download(page.request, item["cover"], year) if item.get("cover") else ""
             item["photos"] = []
             seen = {item["cover"]}
             for photo in item["images"]:
@@ -133,7 +133,7 @@ def main():
                 seen.add(photo["url"])
                 item["photos"].append({"path":download(page.request,photo["url"],year),"alt":photo["alt"]})
             records.append(item)
-            print(f"{year}: {len(item['text'])} characters, {1+len(item['photos'])} image(s)", flush=True)
+            print(f"{year}: {len(item['text'])} characters, {int(bool(item['cover_path']))+len(item['photos'])} image(s)", flush=True)
         browser.close()
     assert len(records) == len(POSTS)
     cards = []
@@ -145,13 +145,16 @@ def main():
             preview=preview[:207].rsplit(" ",1)[0]+"…"
         meta = f'{h(item["author"])} · {h(item["date"])}'
         cover = h(item["cover_path"])
+        cover_html = f'<figure class="report-cover"><img src="{cover}" alt="Beitragsbild: {h(title)}"></figure>' if cover else ""
+        card_image = f'<a href="{year}.html" aria-label="{h(title)}"><img loading="lazy" src="{cover}" alt=""></a>' if cover else f'<span class="report-year">{year}</span>'
+        card_class = "report-card report-with-photo" if cover else "report-card"
         photos = "".join(f'<figure><img loading="lazy" src="{h(p["path"])}" alt="{h(p["alt"])}"></figure>' for p in item["photos"])
         article = f"""<main class="container section report-detail">
     <a class="text-link back-link" href="index.html">← Alle Erlebnisberichte</a>
     <article>
         <h1>{h(title)}</h1>
         <p class="report-meta">{meta}</p>
-        <figure class="report-cover"><img src="{cover}" alt="Beitragsbild: {h(title)}"></figure>
+        {cover_html}
         <div class="report-body">
 {render_body(item["text"])}
         </div>
@@ -160,9 +163,9 @@ def main():
     <a class="text-link" href="index.html">← Alle Erlebnisberichte</a>
 </main>"""
         (OUT / f"{year}.html").write_text(shell(title, article), encoding="utf-8")
-        cards.append(f"""<article class="report-card report-with-photo">
-    <a href="{year}.html" aria-label="{h(title)}"><img loading="lazy" src="{cover}" alt=""></a>
-    <div><p class="report-year">{year}</p><h2><a href="{year}.html">{h(title)}</a></h2>
+        cards.append(f"""<article class="{card_class}">
+    {card_image}
+    <div><h2><a href="{year}.html">{h(title)}</a></h2>
     <p class="report-meta">{meta}</p><p>{h(preview)}</p><a class="text-link" href="{year}.html">Weiterlesen →</a></div>
 </article>""")
         # Preserve old public Wix paths on the future custom domain.

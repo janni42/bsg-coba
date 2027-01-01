@@ -4,64 +4,58 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="CommHans Betriebssport Squash – No Blood, No Let.">
-  <title>CommHans Betriebssport Squash</title>
+  <title>Start | CommHans Betriebssport – Squash</title>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html">CommHans <span>Betriebssport · Squash</span></a>
+      <a class="brand" href="index.html">CommHans Betriebssport – Squash</a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menü</button>
       <nav id="site-nav" class="site-nav" aria-label="Hauptnavigation">
-        <a class="active" href="index.html">Start</a>
+        <a class="active" aria-current="page" href="index.html">Start</a>
         <a href="erlebnisberichte/index.html">Erlebnisberichte</a>
       </nav>
     </div>
   </header>
-
   <main>
-    <section class="hero">
-      <div class="container hero-content">
-        <p class="eyebrow">CommHans Betriebssport</p>
-        <h1>Squash</h1>
-        <p class="tagline">No Blood – No Let</p>
-      </div>
+    <div class="team-photo">
+      <img src="https://static.wixstatic.com/media/a144fd_435c0122459147839a1c91bcd6067c06~mv2.jpg" alt="Mannschaftsfoto der Squash-Betriebssportgruppe">
+    </div>
+    <section class="section container welcome">
+      <h1>CommHans Betriebssport<br>Squash</h1>
+      <p class="tagline">No Blood – No Let</p>
     </section>
-
-    <section class="section container intro-grid">
-      <div>
-        <p class="eyebrow">Willkommen</p>
-        <h2>Schön, dass du vorbeischaust.</h2>
-        <p>Hier dreht sich alles um unseren Squash-Betriebssport: gemeinsames Training, Mannschaftsturniere und die Geschichten, die wir dabei erleben.</p>
-        <a class="text-link" href="erlebnisberichte/index.html">Zu unseren Erlebnisberichten →</a>
+    <section class="section container">
+      <h2 class="section-heading">Erlebnisberichte</h2>
+      <div class="gallery">
+        <a class="gallery-card" href="erlebnisberichte/index.html#report-2023">
+          <img loading="lazy" src="https://static.wixstatic.com/media/a144fd_02fb0b203083447a8b1ebff0dc73bdfd~mv2.png" alt="">
+          <h3>Mannschaftsturnier 2023 – München</h3><p>Auf zu den Bayern...</p>
+        </a>
+        <a class="gallery-card" href="erlebnisberichte/index.html#report-2021">
+          <img loading="lazy" src="https://static.wixstatic.com/media/a144fd_e6ffb41355254348b31f8db4dc6a0508~mv2.png" alt="">
+          <h3>Mannschaftsturnier 2021 – Hamburg</h3><p>Endlich wieder (#fckcorona) …</p>
+        </a>
       </div>
-      <aside class="info-card">
-        <h2>Montagstraining</h2>
-        <p class="venue">Sportwerk Hamburg</p>
-        <p>Hagenbeckstraße 124A<br>22527 Hamburg</p>
-        <p class="small-note">Informationen zur Anmeldung folgen, sobald das Formular mit einem Versanddienst verbunden ist.</p>
-      </aside>
+      <p class="gallery-more"><a class="text-link" href="erlebnisberichte/index.html">Alle Erlebnisberichte ansehen</a></p>
     </section>
-
     <section class="section section-muted">
-      <div class="container">
-        <p class="eyebrow">Mitspielen</p>
-        <h2>Anmeldung für das Montagstraining</h2>
+      <div class="container training-grid">
+        <div><h2>Anmeldung für das Montagstraining</h2><p>Sportwerk Hamburg<br>Hagenbeckstraße 124A, 22527 Hamburg</p></div>
         <form id="training-form" class="training-form">
           <label for="name">Name</label>
-          <input id="name" name="name" autocomplete="name" required>
-          <button type="submit" class="button">Anmeldeformular testen</button>
-          <p class="form-note" id="form-note" role="status">Das Formular ist noch nicht mit einem E-Mail- oder Formulardienst verbunden.</p>
+          <input id="name" name="name" autocomplete="name" required placeholder="Name">
+          <label for="message">Nachricht</label>
+          <textarea id="message" name="message" rows="4" placeholder="Gib hier deine Nachricht ein..."></textarea>
+          <button type="submit" class="button" disabled>Für das Montagstraining anmelden</button>
+          <p class="form-note" id="form-note" role="status">Die Anmeldung ist in dieser Vorschau noch nicht verbunden.</p>
         </form>
       </div>
     </section>
   </main>
-
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>© <span id="year"></span> CommHans Betriebssport · Squash</span>
-      <span>No Blood – No Let</span>
-    </div>
+    <div class="container footer-inner"><span>© <span id="year"></span> CommHans Betriebssport – Squash</span></div>
   </footer>
   <script src="assets/js/main.js"></script>
 </body>

@@ -25,3 +25,6 @@ Dann `http://localhost:8000` öffnen.
 
 ## Hinweis
 Die Erlebnisbericht-Übersicht enthält derzeit die anhand der öffentlichen Website ermittelten Titel und Metadaten. Die vollständigen Originalbeiträge sind noch nicht migriert.
+
+## Design-Vorschau
+Der Branch `website/classic-redesign` übernimmt das Mannschaftsfoto und die klassische helle Gestaltung der Wix-Startseite. Die drei Bilder werden vorläufig von der bisherigen Wix-Medienadresse geladen; vor dem Abschalten von Wix müssen sie lokal gespeichert werden. Die Anmeldung ist absichtlich deaktiviert, bis ein Dienst eingerichtet ist.

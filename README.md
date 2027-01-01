@@ -20,7 +20,6 @@ Dann http://localhost:8000 öffnen.
 3. Erst nach Freigabe die DNS-Einträge der Domain beim Domainanbieter auf GitHub Pages umstellen und HTTPS aktivieren.
 
 ## Noch offen vor dem Livegang
-- Mannschaftsfoto der Startseite lokal speichern (wird bisher von Wix geladen).
 - Trainingsanmeldung mit einem Formulardienst verbinden und Datenschutzhinweise ergänzen.
 - Impressum und Datenschutz prüfen bzw. ergänzen.
 - Domain-DNS prüfen. Die Datei CNAME ist bereits auf bsg-squash-coba.de gesetzt.

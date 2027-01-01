@@ -29,3 +29,10 @@ h1,h2{line-height:1.2;margin:0 0 18px}h1{font-size:clamp(2.4rem,6vw,4.6rem)}h2{f
 .report-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:32px 0}
 .report-photos figure{margin:0}.report-photos img{display:block;width:100%;height:auto}
 @media(max-width:700px){.report-card.report-with-photo{grid-template-columns:100px minmax(0,1fr);gap:14px}.report-with-photo h2{font-size:1.1rem}.report-detail h1{font-size:1.9rem}.report-cover{margin:24px 0}}
+
+/* Trainingsanmeldung */
+.training-form textarea{font:inherit;min-height:100px;padding:12px;border:1px solid #bbb;border-radius:2px;resize:vertical}
+.training-form input,.training-form textarea{width:100%;min-width:0;background:#fff;color:var(--ink)}
+.training-form .button:disabled{opacity:.65;cursor:wait}
+.training-form .form-note{margin:4px 0}.form-status:empty{display:none}
+.form-status.success{color:#17643a;font-weight:700}.form-status.error{color:#a51f2b;font-weight:700}

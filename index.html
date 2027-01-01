@@ -39,7 +39,7 @@
         <h2>Montagstraining</h2>
         <p class="venue">Sportwerk Hamburg</p>
         <p>Hagenbeckstraße 124A<br>22527 Hamburg</p>
-        <p class="small-note">Informationen zur Anmeldung folgen, sobald das Formular mit einem Versanddienst verbunden ist.</p>
+        <p class="small-note"><a class="text-link" href="#training-form">Zum Training anmelden →</a></p>
       </aside>
     </section>
 
@@ -47,11 +47,22 @@
       <div class="container">
         <p class="eyebrow">Mitspielen</p>
         <h2>Anmeldung für das Montagstraining</h2>
-        <form id="training-form" class="training-form">
-          <label for="name">Name</label>
-          <input id="name" name="name" autocomplete="name" required>
-          <button type="submit" class="button">Anmeldeformular testen</button>
-          <p class="form-note" id="form-note" role="status">Das Formular ist noch nicht mit einem E-Mail- oder Formulardienst verbunden.</p>
+        <form id="training-form" class="training-form" action="https://form.taxi/s/p91zdxem" method="POST">
+          <input type="hidden" name="_subject" value="Squash – Anmeldung zum Montagstraining">
+          <input type="hidden" name="_lang" value="de">
+          <div hidden aria-hidden="true">
+            <label for="training-website">Website (bitte leer lassen)</label>
+            <input id="training-website" type="text" name="_honeypot" tabindex="-1" autocomplete="off">
+          </div>
+          <label for="name">Vor- und Nachname *</label>
+          <input id="name" name="Name" autocomplete="name" required maxlength="120">
+          <label for="training-date">Trainingstermin *</label>
+          <input id="training-date" type="date" name="Trainingstermin" required>
+          <label for="training-message">Nachricht (optional)</label>
+          <textarea id="training-message" name="Nachricht" rows="4" maxlength="1000"></textarea>
+          <p class="form-note">Zur Organisation des Trainings werden deine Angaben über Form.taxi an die Trainingsleitung weitergeleitet. <a href="https://form.taxi/de/privacy" target="_blank" rel="noopener noreferrer">Datenschutzhinweise des Dienstes</a>.</p>
+          <button type="submit" class="button">Für das Montagstraining anmelden</button>
+          <p class="form-note form-status" id="form-note" role="status" aria-live="polite" aria-atomic="true"></p>
         </form>
       </div>
     </section>

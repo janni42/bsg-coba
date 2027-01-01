@@ -14,12 +14,15 @@ Dann http://localhost:8000 öffnen.
 - Die bisherigen Wix-Pfade unter `/blog` und `/post/…` leiten auf die neuen Seiten weiter.
 - Der einmalige Python-Importer liegt unter `scripts/import_reports.py`. Für den normalen Betrieb werden weder Python noch Playwright benötigt. Erneuter Import ersetzt die generierten Berichtseiten.
 
+## Trainingsanmeldung
+Das Formular auf der Startseite sendet Name, Montagstermin und optionale Nachricht über Form.taxi. Die Sendeadresse ist im HTML eingetragen; Empfänger, Kontingent, Spam-Schutz und Zustellung werden im Form.taxi-Konto verwaltet. Der JavaScript-Versand zeigt eine Bestätigung erst nach erfolgreicher Serverantwort. Ohne JavaScript übernimmt der Dienst die Rückmeldung.
+
 ## GitHub Pages
 1. Unter **Settings → Pages** als Build-/Deployment-Quelle **GitHub Actions** auswählen.
 2. Die Workflow-Ausführung unter **Actions** kontrollieren.
 3. Erst nach Freigabe die DNS-Einträge der Domain beim Domainanbieter auf GitHub Pages umstellen und HTTPS aktivieren.
 
 ## Noch offen vor dem Livegang
-- Trainingsanmeldung mit einem Formulardienst verbinden und Datenschutzhinweise ergänzen.
+- Trainingsanmeldung mit einer eindeutig gekennzeichneten Testsendung und dem vorgesehenen E-Mail-Empfänger prüfen. AV-Vertrag und Datenschutzerklärung vor Livegang vervollständigen.
 - Impressum und Datenschutz prüfen bzw. ergänzen.
 - Domain-DNS prüfen. Die Datei CNAME ist bereits auf bsg-squash-coba.de gesetzt.

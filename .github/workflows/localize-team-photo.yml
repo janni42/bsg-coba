@@ -1,0 +1,38 @@
+name: Localize team photo
+on:
+  push:
+    branches: ['migration/local-team-photo']
+    paths: ['.github/workflows/localize-team-photo.yml']
+permissions:
+  contents: write
+jobs:
+  localize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download original photo and update references
+        run: |
+          mkdir -p assets/images
+          curl --fail --location --retry 2 --max-time 60 'https://static.wixstatic.com/media/a144fd_435c0122459147839a1c91bcd6067c06~mv2.jpg' --output assets/images/mannschaft.jpg
+          python3 - <<'PY'
+          from pathlib import Path
+          image = Path('assets/images/mannschaft.jpg')
+          data = image.read_bytes()
+          assert len(data) > 1024 and data[:3] == b'\xff\xd8\xff', 'Expected a JPEG'
+          css = Path('assets/css/style.css')
+          source = css.read_text()
+          old = 'https://static.wixstatic.com/media/a144fd_435c0122459147839a1c91bcd6067c06~mv2.jpg'
+          assert source.count(old) == 1
+          css.write_text(source.replace(old, '../images/mannschaft.jpg'))
+          readme = Path('README.md')
+          readme.write_text(readme.read_text().replace('- Mannschaftsfoto der Startseite lokal speichern (wird bisher von Wix geladen).\n', ''))
+          print(f'Original JPEG stored: {len(data)} bytes')
+          PY
+      - name: Commit local image
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/images/mannschaft.jpg assets/css/style.css README.md
+          git commit -m "Store original team photo locally"
+          git push

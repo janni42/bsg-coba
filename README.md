@@ -15,7 +15,7 @@ Dann http://localhost:8000 öffnen.
 - Der einmalige Python-Importer liegt unter `scripts/import_reports.py`. Für den normalen Betrieb werden weder Python noch Playwright benötigt. Erneuter Import ersetzt die generierten Berichtseiten.
 
 ## Trainingsanmeldung
-Das Formular auf der Startseite sendet Name, Montagstermin und optionale Nachricht über Form.taxi. Die Sendeadresse ist im HTML eingetragen; Empfänger, Kontingent, Spam-Schutz und Zustellung werden im Form.taxi-Konto verwaltet. Der JavaScript-Versand zeigt eine Bestätigung erst nach erfolgreicher Serverantwort. Ohne JavaScript übernimmt der Dienst die Rückmeldung.
+Das Formular auf der Startseite sendet Name, Montagstermin und optionale Nachricht über Form.taxi. Die Sendeadresse ist im HTML eingetragen; Empfänger, Kontingent, Spam-Schutz und Zustellung werden im Form.taxi-Konto verwaltet. Der Versand erfolgt über ein normales HTML-POST-Formular; Form.taxi übernimmt die tatsächliche Erfolgs- oder Fehlerrückmeldung. Für eine eigene Bestätigungsseite kann nach dem Domainumzug im Form.taxi-Konto die Erfolgsseite konfiguriert werden.
 
 ## GitHub Pages
 1. Unter **Settings → Pages** als Build-/Deployment-Quelle **GitHub Actions** auswählen.

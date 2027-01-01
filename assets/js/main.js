@@ -43,43 +43,31 @@ if (form) {
   date.addEventListener('input', validateDate);
   name.addEventListener('input', validateName);
 
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
-    if (button.disabled) return;
+  // Let the browser submit the form normally. Form.taxi's response page
+  // confirms actual acceptance; no cross-origin JSON response is needed.
+  form.addEventListener('submit', event => {
+    if (button.disabled) {
+      event.preventDefault();
+      return;
+    }
     validateDate();
     validateName();
-    if (!form.reportValidity()) return;
-
-    const data = new FormData(form);
-    data.set('Name', name.value.trim());
+    if (!form.reportValidity()) {
+      event.preventDefault();
+      return;
+    }
+    name.value = name.value.trim();
     button.disabled = true;
     button.textContent = 'Wird gesendet …';
     form.setAttribute('aria-busy', 'true');
     status('Deine Anmeldung wird gesendet …');
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 20000);
-    try {
-      const response = await fetch(form.action, {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: data,
-        signal: controller.signal
-      });
-      const result = await response.json();
-      if (response.ok && result.success === true) {
-        form.reset();
-        setDefaultDate();
-        status('Vielen Dank! Deine Anmeldung wurde übermittelt.', 'success');
-      } else {
-        status('Die Anmeldung konnte nicht bestätigt werden. Bitte prüfe deine Angaben und versuche es erneut.', 'error');
-      }
-    } catch (error) {
-      status('Die Übermittlung konnte nicht bestätigt werden. Bitte prüfe deine Verbindung und kläre vor einem erneuten Versuch, ob die Anmeldung angekommen ist.', 'error');
-    } finally {
-      clearTimeout(timeout);
-      button.disabled = false;
-      button.textContent = buttonLabel;
-      form.removeAttribute('aria-busy');
-    }
+  });
+
+  // Restore the controls if the visitor returns with the browser's Back button.
+  window.addEventListener('pageshow', () => {
+    button.disabled = false;
+    button.textContent = buttonLabel;
+    form.removeAttribute('aria-busy');
+    status('');
   });
 }
